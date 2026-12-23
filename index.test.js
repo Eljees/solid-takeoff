@@ -10,6 +10,13 @@ test('round holes in mm', () => {
   const hole = {shape:'cylinder', unit:'mm', diameter:100, height:1000, count:2}
   assert.ok(Math.abs(takeoff([cube],{voids:[hole]}).netM3 - (1-Math.PI/200)) < 1e-12)
 })
+test('hollow cylinder with mixed units', () => {
+  const outer = {shape:'cylinder', unit:'mm', diameter:200, height:1000}
+  const bore = {shape:'cylinder', unit:'m', diameter:0.1, height:1}
+  const expectedM3 = Math.PI * (0.1 ** 2 - 0.05 ** 2) * 1
+  const result = takeoff([outer], {voids:[bore]})
+  assert.ok(Math.abs(result.netM3 - expectedM3) < 1e-12)
+})
 for (const [unit,size] of [['ft',1],['in',12],['cm',30.48],['mm',304.8]]) {
   test(unit, () => assert.ok(Math.abs(takeoff([{...cube,unit,length:size,width:size,height:size}]).grossM3 - .3048**3) < 1e-12))
 }
