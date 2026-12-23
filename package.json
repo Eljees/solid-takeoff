@@ -1,10 +1,37 @@
 {
-  "name": "@harun-rehman/solid-takeoff",
+  "name": "@harunrehman91/solid-takeoff",
   "version": "0.1.0",
   "type": "module",
   "exports": "./index.js",
   "license": "MIT",
-  "scripts": {"test": "node --test"},
-  "repository": "github:harun-rehman/solid-takeoff",
-  "files": ["index.js", "index.d.ts"]
+  "scripts": {
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/harun-rehman/solid-takeoff.git"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts"
+  ],
+  "description": "Estimate volumes of boxes and cylinders with mixed units, openings and material allowances.",
+  "keywords": [
+    "geometry",
+    "volume",
+    "takeoff",
+    "estimation",
+    "construction",
+    "metric",
+    "imperial",
+    "typescript"
+  ],
+  "types": "./index.d.ts",
+  "homepage": "https://github.com/harun-rehman/solid-takeoff#readme",
+  "bugs": {
+    "url": "https://github.com/harun-rehman/solid-takeoff/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }
